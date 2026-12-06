@@ -1,0 +1,418 @@
+
+/* ===== GLOBAL ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #0b1120;
+  color: #e5e7eb;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ===== MAIN DASHBOARD ===== */
+.container,
+.app,
+.app-container,
+.dashboard {
+  width: min(1150px, 92%);
+  margin: 0 auto;
+  padding: 45px 0;
+}
+
+/* ===== HEADER ===== */
+h1 {
+  text-align: center;
+  font-size: clamp(30px, 5vw, 48px);
+  color: #f8fafc;
+  margin-bottom: 12px;
+  letter-spacing: -1.5px;
+}
+
+h2 {
+  color: #f1f5f9;
+  margin: 28px 0 20px;
+  font-size: 25px;
+}
+
+p {
+  color: #94a3b8;
+  text-align: center;
+  font-size: 17px;
+}
+
+/* ===== TOTAL STUDENTS ===== */
+.stats,
+.stat-card,
+.total-students {
+  background: linear-gradient(135deg, #172554, #1e3a8a);
+  border: 1px solid #334e91;
+  border-radius: 16px;
+  padding: 24px;
+  width: min(300px, 100%);
+  margin: 30px auto;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.stats h2,
+.stat-card h2,
+.total-students h2 {
+  font-size: 17px;
+  color: #bfdbfe;
+  margin: 0 0 12px;
+}
+
+.stats p,
+.stat-card p,
+.total-students p {
+  font-size: 32px;
+  font-weight: 700;
+  color: white;
+}
+
+/* ===== SEARCH AND ADD ===== */
+.search-container,
+.controls,
+.toolbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 22px 0;
+}
+
+input {
+  background: #1e293b;
+  border: 1px solid #475569;
+  color: white;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+input::placeholder {
+  color: #94a3b8;
+}
+
+/* ===== BUTTONS ===== */
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 18px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.add-btn {
+  background: #2563eb;
+}
+
+.edit-btn {
+  background: #0d9488;
+}
+
+.delete-btn {
+  background: #dc2626;
+}
+
+.cancel-btn {
+  background: #475569;
+}
+
+/* ===== STUDENT FORM ===== */
+.student-form {
+  width: min(500px, 100%);
+  margin: 25px auto;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: #172033;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.student-form input {
+  width: 100%;
+}
+
+.student-form button {
+  margin-top: 5px;
+}
+
+/* ===== TABLE ===== */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+  background: #111c30;
+  border: 1px solid #26364f;
+  border-radius: 14px;
+}
+
+table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+thead {
+  background: #1e293b;
+}
+
+th {
+  color: #93c5fd;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+th,
+td {
+  padding: 17px 20px;
+  border-bottom: 1px solid #26364f;
+  white-space: nowrap;
+}
+
+td {
+  color: #cbd5e1;
+  font-size: 15px;
+}
+
+tbody tr {
+  transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+  background: #1e293b;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ===== ACTION BUTTONS ===== */
+td button {
+  margin-right: 7px;
+}
+
+.message {
+  text-align: center;
+  margin: 15px auto;
+  color: #4ade80;
+  font-weight: 600;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .container,
+  .app,
+  .app-container,
+  .dashboard {
+    width: 94%;
+    padding: 25px 0;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  h2 {
+    font-size: 21px;
+  }
+
+  .stats,
+  .stat-card,
+  .total-students {
+    padding: 18px;
+  }
+
+  .search-container,
+  .controls,
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-container input,
+  .controls input,
+  .toolbar input {
+    width: 100%;
+  }
+
+  .search-container button,
+  .controls button,
+  .toolbar button {
+    width: 100%;
+  }
+
+  .student-form {
+    padding: 18px;
+  }
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+/* Tablet */
+@media screen and (max-width: 1024px) {
+  .container {
+    width: 94%;
+    padding: 30px 0;
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+
+  th,
+  td {
+    padding: 14px 12px;
+  }
+}
+
+/* Mobile */
+@media screen and (max-width: 600px) {
+  .container {
+    width: 94%;
+    padding: 24px 0;
+  }
+
+  h1 {
+    font-size: 27px;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+  }
+
+  header p {
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .stats,
+  .stat-card,
+  .total-students {
+    width: 100%;
+    margin: 22px auto;
+    padding: 18px;
+  }
+
+  .stats p,
+  .stat-card p,
+  .total-students p {
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .search-container,
+  .controls,
+  .toolbar {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .search-container input,
+  .controls input,
+  .toolbar input {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .search-container button,
+  .controls button,
+  .toolbar button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .student-form {
+    width: 100%;
+    padding: 18px;
+    gap: 12px;
+  }
+
+  .student-form input {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .student-form button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .table-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 10px;
+  }
+
+  table {
+    min-width: 750px;
+  }
+
+  th,
+  td {
+    padding: 13px 12px;
+    font-size: 13px;
+  }
+
+  td button {
+    padding: 9px 12px;
+    margin: 3px;
+  }
+
+  .message {
+    font-size: 14px;
+  }
+}
+
+/* Small phones */
+@media screen and (max-width: 360px) {
+  h1 {
+    font-size: 24px;
+  }
+
+  .container {
+    width: 92%;
+  }
+
+  .student-form {
+    padding: 14px;
+  }
+}
